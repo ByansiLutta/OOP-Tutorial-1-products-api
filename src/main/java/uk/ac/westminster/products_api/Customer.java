@@ -2,12 +2,15 @@ package uk.ac.westminster.products_api;
 
 public class Customer {
 
+    private static int customerCount = 0;
+
     private Long id;
     private String name;
     private String email;
     private Address address;
 
     public Customer() {
+        customerCount++;
     }
 
     public Customer(Long id, String name, String email, Address address) {
@@ -15,13 +18,24 @@ public class Customer {
         this.name = name;
         this.email = email;
         this.address = address;
+        customerCount++;
+    }
+    public static int getCustomerCount() {
+        return customerCount;
     }
 
-    public Long getId() { return id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getName() { return name; }
+    public String getName() {
+        return name; }
 
-    public String getEmail() { return email; }
+    public String getEmail() {
+        return email;
+    }
 
-    public Address getAddress() { return address; }
+    public Address getAddress() {
+        return address;
+    }
 }
